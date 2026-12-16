@@ -18,6 +18,15 @@
     "modifications": "None; original downloaded image."
   },
   {
+    "file": "trace-chess-figure.png",
+    "source_url": "https://arxiv.org/html/2611.36459v1/system_high_level.png",
+    "source_page": "https://arxiv.org/html/2611.36459v1#S1.F1",
+    "figure": "Figure 1 · Explanation example",
+    "downloaded": "2026-12-15",
+    "sha256": "0a64885806f67a38485a212e1958d9f1f3f4927c3b2fc713ae45ce9829c15e27",
+    "modifications": "None; original downloaded image."
+  },
+  {
     "file": "crest-figure.png",
     "source_url": "https://arxiv.org/html/2605.09223v3/selection_algorithm.png",
     "source_page": "https://arxiv.org/html/2605.09223v3#S2.F3",
