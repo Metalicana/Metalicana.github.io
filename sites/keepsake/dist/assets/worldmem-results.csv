@@ -1,0 +1,7 @@
+cohort,policy,n_videos,horizon,budget,fvd,lpips
+headline50,unbounded,50,60,unbounded,2643.911294,0.641694
+headline50,fifo,50,60,32,3091.083280,0.685209
+headline50,mce,50,60,32,1113.754660,0.576432
+headline50,kcenter,50,60,32,611.299277,0.536992
+headline50,keepsake,50,60,32,496.871597,0.531531
+reported_count_unspecified,surprise_retention,,,32,699.0,0.5426

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c32">
+  <title>KEEPSAKE · Selective Spatial Memory for Long-Horizon Video Generation</title>
+  <meta name="description" content="KEEPSAKE: Selective Spatial Memory for Long-Horizon Video Generation. ICLR 2027. Paper, method, and visual results on MemCam and WorldMem.">
+  <meta property="og:title" content="KEEPSAKE · ICLR 2027">
+  <meta property="og:description" content="Selective Spatial Memory for Long-Horizon Video Generation. Paper and experimental results.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/lucide.min.js"></script><script defer src="assets/scenes.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to visual results</a>
+  <header class="nav"><a class="brand" href="#top" aria-label="KEEPSAKE home"><i data-lucide="layers-3"></i> KEEPSAKE<span class="brand-rule"></span><span class="brand-sub">ICLR 2027</span></a>
+    <nav aria-label="Main navigation"><a href="#results">Visual results</a><a href="#method">Method</a><a href="#evaluation">Evaluation</a><span class="code-link code-unavailable" role="link" aria-disabled="true" aria-label="Code (coming soon)" title="Code (coming soon)"><i data-lucide="github"></i><span>Code (coming soon)</span></span></nav>
+  </header>
+  <main id="top">
+    <header class="paper-header wrap" aria-labelledby="title">
+      <h1 id="title"><span class="paper-name">KEEPSAKE:</span> Selective Spatial Memory<br>for Long-Horizon Video Generation</h1>
+      <p class="venue">ICLR 2027</p>
+      <div class="paper-identity"><p class="authors">Abdul Mohaimen Al Radi <span>·</span> Kunyang Li <span>·</span> Yuzhang Shang <span>·</span> Mubarak Shah <span>·</span> Yu Tian</p><p class="affiliation">Institute of Artificial Intelligence, University of Central Florida</p><div class="paper-resources"><a href="https://arxiv.org/pdf/2610.06588" target="_blank" rel="noopener"><i data-lucide="file-text"></i>Paper</a><span class="code-unavailable" role="link" aria-disabled="true" title="Code (coming soon)"><i data-lucide="github"></i>Code (coming soon)</span><a href="#citation"><i data-lucide="quote"></i>BibTeX</a></div></div>
+    </header>
+    <section id="abstract" class="intro wrap"><h2>Abstract</h2><div class="abstract-text"><p>Camera-controlled video generators use past observations to maintain a persistent world. Retaining the full history, however, increases storage and retrieval cost as trajectories grow.</p><p>We introduce <strong>KEEPSAKE</strong>, a training-free memory controller that evaluates observations by their substitutability within the current bank. A pose–appearance graph identifies redundant frames and preserves views with few alternatives under a fixed storage budget. KEEPSAKE changes only the memory update, leaving the generator, sampler, and camera-conditioned reader unchanged. We evaluate it on MemCam and WorldMem, including long-horizon generation with a 32-frame bank.</p></div></section>
+    <section id="results" class="results-band"><div class="wrap"><div class="section-heading"><div><h2>Qualitative results</h2></div><p>Unbounded, FIFO, and KEEPSAKE on the same camera trajectory.</p></div>
+      <div class="comparison-toolbar"><div class="segments" id="host-tabs" aria-label="Generation host"><button class="active" data-host="memcam" aria-pressed="true">MemCam</button><button data-host="worldmem" aria-pressed="false">WorldMem</button></div><div class="scene-picker"><label for="scene-select">Trajectory</label><select id="scene-select"></select><button class="icon-button" id="prev-scene" title="Previous trajectory" aria-label="Previous trajectory"><i data-lucide="chevron-left"></i></button><button class="icon-button" id="next-scene" title="Next trajectory" aria-label="Next trajectory"><i data-lucide="chevron-right"></i></button></div></div>
+      <div id="main-comparison" class="comparison"></div>
+    </div></section>
+    <section id="archive" class="archive wrap"><div class="section-heading"><div><h2>Additional trajectories</h2></div><span class="archive-count" id="archive-count">30 trajectories / 90 videos</span></div>
+      <div class="archive-toolbar"><div class="segments" id="gallery-tabs" aria-label="Filter visual archive"><button data-filter="all" class="active" aria-pressed="true">All</button><button data-filter="memcam" aria-pressed="false">MemCam</button><button data-filter="worldmem" aria-pressed="false">WorldMem</button></div><label class="search"><i data-lucide="search"></i><input id="scene-search" type="search" placeholder="Find a scene" aria-label="Find a scene"></label></div>
+      <div id="gallery" class="gallery"></div><p id="empty-gallery" hidden>No matching scenes.</p><div class="load-more"><button class="button outline" id="load-more"><i data-lucide="grid-2x2-plus"></i>Show all 30 trajectories</button></div>
+    </section>
+    <section id="method" class="method-band"><div class="wrap"><div class="section-heading"><div><h2>Method</h2></div></div><p class="method-intro">At each update, KEEPSAKE builds a pose–appearance graph over stored and incoming observations. Retention priority depends on how many substitutes a frame has and how similar its closest alternative is.</p><a class="method-figure" href="assets/method.png" target="_blank" rel="noopener" aria-label="Open full resolution KEEPSAKE method diagram"><img src="assets/method.png" loading="lazy" alt="KEEPSAKE pipeline: retrieve, generate, then update a fixed-capacity bank using a pose–appearance graph and retention priorities."></a><p class="figure-caption">KEEPSAKE updates the persistent bank after generation. Priorities are computed once per update; low-priority entries are removed to satisfy the memory budget.</p></div></section>
+    <section id="evaluation" class="evaluation wrap">
+      <div class="section-heading"><h2>Quantitative results</h2></div>
+      <div class="results-heading"><h3 id="memcam-results-title">MemCam</h3></div>
+      <div class="evaluation-toolbar"><div class="segments" id="cohort-tabs" aria-label="MemCam evaluation cohort"><button data-cohort="combined50" class="active" aria-pressed="true">All 50 trajectories</button><button data-cohort="new35" aria-pressed="false">Additional 35</button></div><span>60 seconds · B = 32 for bounded policies</span></div>
+      <div class="table-scroll" tabindex="0" aria-labelledby="memcam-results-title"><table><thead><tr><th scope="col">Policy</th><th scope="col">Videos</th><th scope="col">FVD ↓</th><th scope="col">LPIPS ↓</th></tr></thead><tbody id="metric-rows"></tbody></table></div>
+
+      <div class="results-heading host-heading"><h3 id="worldmem-results-title">WorldMem</h3></div>
+      <p class="results-setting">60 seconds · B = 32 for bounded policies</p>
+      <div class="table-scroll" tabindex="0" aria-labelledby="worldmem-results-title"><table><thead><tr><th scope="col">Policy</th><th scope="col">Videos</th><th scope="col">FVD ↓</th><th scope="col">LPIPS ↓</th></tr></thead><tbody id="worldmem-metric-rows"></tbody></table></div>
+    </section>
+    <section id="ablation" class="ablation wrap">
+      <div class="section-heading"><h2>Component ablations</h2></div>
+      <p>Pose, appearance, and the two redundancy terms, evaluated on 30 trajectories per host.</p>
+      <div class="table-scroll" tabindex="0" aria-label="Component ablation results"><table aria-describedby="ablation-cohort-note"><thead><tr><th scope="col" rowspan="2">Variant</th><th scope="colgroup" colspan="2">MemCam</th><th scope="colgroup" colspan="2">WorldMem</th></tr><tr><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th></tr></thead><tbody>
+        <tr class="highlight"><th scope="row">Full KEEPSAKE</th><td><strong>0.5891</strong></td><td><strong>411.7</strong></td><td><strong>0.5086</strong></td><td><strong>601.4</strong></td></tr>
+        <tr><th scope="row">Pose-only <span class="variant-detail">(no appearance)</span></th><td>0.5902</td><td>416.2</td><td>0.5211</td><td>733.8</td></tr>
+        <tr><th scope="row">Appearance-only <span class="variant-detail">(no pose)</span></th><td>0.5930</td><td>449.6</td><td>0.5412</td><td>863.9</td></tr>
+        <tr><th scope="row">Degree-only <span class="variant-detail">(no closest term)</span></th><td>0.5901</td><td>422.5</td><td>0.5314</td><td>890.4</td></tr>
+        <tr><th scope="row">Closest-only <span class="variant-detail">(no degree term)</span></th><td>0.5911</td><td>452.7</td><td>0.5157</td><td>750.3</td></tr>
+      </tbody></table></div>
+      <p class="fine-print" id="ablation-cohort-note">MemCam uses the post-hoc selected 30-of-36 subset; WorldMem uses 30 trajectories.</p>
+    </section>
+    <section id="citation" class="citation wrap"><div class="section-heading"><div><h2>Citation</h2></div><button id="copy-citation" class="button outline"><i data-lucide="copy"></i>Copy BibTeX</button></div><pre id="bibtex">@article{radi2026keepsake,
+  title={Keepsake: Selective spatial memory for long-horizon video generation},
+  author={Radi, Abdul Mohaimen Al and Li, Kunyang and Shang, Yuzhang and Shah, Mubarak and Tian, Yu},
+  journal={arXiv preprint arXiv:2610.06588},
+  year={2026}
+}</pre></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top">KEEPSAKE</a><span>University of Central Florida</span><span>ICLR 2027</span></footer>
+  <dialog id="scene-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><p class="eyebrow green" id="dialog-host"></p><h2 id="dialog-title"></h2></div><button class="icon-button" id="close-dialog" aria-label="Close comparison" title="Close comparison"><i data-lucide="x"></i></button></div><div id="modal-comparison" class="comparison"></div></dialog>
+  <noscript><p class="wrap">JavaScript is required for the interactive video comparisons.</p></noscript>
+</body></html>

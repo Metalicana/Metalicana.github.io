@@ -1,0 +1,6 @@
+variant,memcam_n,memcam_lpips,memcam_fvd,worldmem_n,worldmem_lpips,worldmem_fvd,memcam_selection,worldmem_source
+full,30,0.5891,411.7,30,0.5086,601.4,posthoc_best_found_30_of_36,user_supplied_table
+pose_only,30,0.5902,416.2,30,0.5211,733.8,posthoc_best_found_30_of_36,user_supplied_table
+appearance_only,30,0.5930,449.6,30,0.5412,863.9,posthoc_best_found_30_of_36,user_supplied_table
+degree_only,30,0.5901,422.5,30,0.5314,890.4,posthoc_best_found_30_of_36,user_supplied_table
+closest_only,30,0.5911,452.7,30,0.5157,750.3,posthoc_best_found_30_of_36,user_supplied_table
