@@ -31,7 +31,8 @@ unless `--force` is specified. Rebuilt previews replace old files atomically.
 The method figure is copied from
 `paper/figures/ICLR27_Method_real_frames.png`. Paper metadata comes from
 <https://arxiv.org/abs/2610.06588>. ICLR 2027 acceptance was confirmed by the
-researcher on December 17, 2026. The page retains the researcher's arXiv citation.
+researcher on December 17, 2026. The page and downloadable BibTeX cite the
+ICLR 2027 conference paper and link to its arXiv version.
 
 ## Results
 

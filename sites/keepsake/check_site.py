@@ -28,7 +28,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto((ROOT/'dist/index.html').as_uri())
     page.wait_for_selector('.scene-card')
-    assert page.locator('.paper-header .venue').inner_text() == 'ICLR 2027'
+    assert page.locator('.paper-header .venue').inner_text() == 'Accepted at ICLR 2027'
     assert page.locator('.facts, .closing, .result-takeaway').count() == 0
     assert page.locator('.hero-footer>span, a[href="assets/media-provenance.json"]').count() == 0
     assert page.locator('.hero, #hero-video, #hero-toggle').count() == 0
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     assert 'VBench' not in page.locator('body').inner_text()
     citation = page.locator('#bibtex').inner_text()
     assert ''.join(citation.split()) == ''.join((ROOT/'dist/assets/keepsake.bib').read_text().split())
-    assert '@article{radi2026keepsake' in citation
+    assert '@inproceedings{radi2027keepsake' in citation
     check_quality_rows(page, '#metric-rows', 'memcam-results.csv', {'combined50', 'preliminary38'})
     check_quality_rows(page, '#worldmem-metric-rows', 'worldmem-results.csv', {'headline50', 'reported_count_unspecified'})
     assert page.locator('#memcam-cohort-note').count() == 0
